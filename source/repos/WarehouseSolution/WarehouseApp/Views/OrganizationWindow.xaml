@@ -1,0 +1,55 @@
+<Window x:Class="WarehouseApp.Views.OrganizationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Организации" Height="360" Width="480"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize" ShowInTaskbar="False">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="160"/>
+        </Grid.ColumnDefinitions>
+
+        <ListView x:Name="OrganizationList" Grid.Row="0" Grid.Column="0"
+                  Margin="8,8,4,8"
+                  ItemTemplate="{StaticResource OrgListTemplate}"
+                  SelectionMode="Single"
+                  MouseDoubleClick="OrganizationList_MouseDoubleClick">
+            <ListView.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Добавить" Click="NewOrganization_Click"/>
+                    <MenuItem Header="Изменить" Click="EditOrganization_Click"/>
+                    <MenuItem Header="Удалить" Click="DeleteOrganization_Click"/>
+                </ContextMenu>
+            </ListView.ContextMenu>
+        </ListView>
+
+        <DockPanel Grid.Row="0" Grid.Column="1" Margin="4,8,8,8" LastChildFill="True">
+            <StackPanel DockPanel.Dock="Bottom">
+                <Button x:Name="OkButton" Content="OK" Height="23" Margin="0,0,0,6"
+                        IsDefault="True" Click="OkButton_Click"/>
+                <Button x:Name="CloseButton" Content="Закрыть" Height="23"
+                        IsCancel="True" Click="CloseButton_Click"/>
+            </StackPanel>
+
+            <StackPanel VerticalAlignment="Top">
+                <Button Content="Добавить" Height="23" Margin="0,0,0,6"
+                        Click="NewOrganization_Click"/>
+                <Button Content="Изменить" Height="23" Margin="0,0,0,6"
+                        Click="EditOrganization_Click"/>
+                <Button Content="Удалить" Height="23"
+                        Click="DeleteOrganization_Click"/>
+            </StackPanel>
+        </DockPanel>
+
+        <StatusBar Grid.Row="1" Grid.ColumnSpan="2" Height="22">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" Text="Выберите организацию"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

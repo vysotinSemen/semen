@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Warehouse.Core.Tests/Warehouse.Core.Tests.csproj" />
+  <Project Path="Warehouse.Core/Warehouse.Core.csproj" />
+  <Project Path="WarehouseApp/WarehouseApp.csproj" />
+</Solution>
